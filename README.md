@@ -4,80 +4,97 @@
 
 Este repositório reúne os materiais complementares do Trabalho de Conclusão de Curso (TCC), desenvolvido no Centro Universitário da Fundação Hermínio Ometto (FHO), em 2026.
 
-O trabalho teve como objetivo **desenvolver e avaliar um protocolo experimental de monitoramento** da vibração e da deformação estrutural de um motor elétrico de indução trifásico, submetido à adição progressiva de massas excêntricas. Os resultados mostram alterações nas condições estudadas, **mas não validam o diagnóstico de diferentes falhas mecânicas**.
+O objetivo do trabalho foi desenvolver e avaliar um método experimental para acompanhar a **vibração e a deformação de um motor elétrico**.
+
+Para isso, adicionamos massas a um disco instalado no motor e analisamos como seu comportamento mudava.
+
+Utilizamos sensores e códigos em Python para coletar, processar e comparar os resultados.
+
+O estudo demonstrou alterações na vibração e na deformação, mas não teve como objetivo comprovar o diagnóstico de diferentes falhas mecânicas.
 
 ## Equipamentos utilizados
 
-- Motor elétrico WEG W22, 0,37 kW, 2 polos e alimentação de 60 Hz.
-- Acelerômetro triaxial Brüel & Kjær 4535-B (eixos X, Y e Z).
-- Roseta extensométrica HBM de 350 Ω, configurada em meia-ponte Tipo I.
-- Chassi National Instruments cDAQ-9178 e módulos NI 9234 e NI 9237.
-- Software NI FlexLogger e arquivos de aquisição TDMS.
-- Python, com NumPy, Pandas, SciPy e Matplotlib.
+- **Motor:** WEG W22, trifásico, 0,37 kW, 2 polos e 60 Hz.
+- **Acelerômetro:** Brüel & Kjær 4535-B, responsável por medir a vibração nos três eixos.
+- **Roseta extensométrica:** HBM de 350 Ω, utilizada para medir a deformação da carcaça.
+- **Sistema de aquisição:** National Instruments cDAQ-9178.
+- **Módulos:** NI 9234 (vibração) e NI 9237 (deformação).
+- **Software de aquisição:** NI FlexLogger.
+- **Processamento:** Python, utilizando NumPy, Pandas, SciPy e Matplotlib.
 
-**Orientação dos eixos:** X = radial vertical; Y = axial; Z = radial horizontal.
+**Direções medidas:** X = radial vertical; Y = axial; Z = radial horizontal.
 
-## Metodologia
+## Como os ensaios foram realizados
 
-Foram realizadas **18 aquisições originais**, organizadas em três baterias de seis condições experimentais, com massas totais adicionadas de **0; 2,94; 5,86; 8,79; 11,71; 14,64 g**. As massas identificam as condições; o desbalanceamento resultante depende também das posições angulares e não corresponde necessariamente à soma das massas.
+Foram realizadas **18 aquisições**, divididas em três baterias de seis medições.
 
-A taxa efetiva de amostragem foi de aproximadamente **4.266,67 Hz**. O processamento dos sinais utilizou filtro Butterworth na faixa de **10 a 1.000 Hz**, com análise de:
+Em cada bateria, adicionamos gradualmente massas a um disco impresso em 3D, passando de 0 até 14,64 g.
 
-- Aceleração RMS nas três direções e velocidade RMS estimada por integração espectral.
-- Espectros de frequência (FFT) e amplitude de picos selecionados.
-- Deformação pico a pico (P2P), com reprocessamento do coeficiente de Poisson de 0,30 para 0,26.
-- Tensão mecânica dinâmica estimada pela Lei de Hooke.
-- Repetibilidade entre baterias e associação estatística entre vibração e deformação.
+Essas massas representam as condições dos ensaios. O desbalanceamento real também depende da posição dos parafusos no disco.
+
+Os sinais foram registrados pelo FlexLogger, com uma frequência de amostragem de aproximadamente **4.266,67 Hz**.
+
+Depois, utilizamos o Python para:
+
+- Calcular os níveis de vibração do motor.
+- Identificar as frequências presentes nos sinais.
+- Analisar a deformação registrada pela roseta.
+- Estimar a tensão mecânica na região instrumentada.
+- Comparar os resultados das três baterias.
 
 ## Principais resultados
 
-- Na Bateria 2, o RMS do **eixo X** passou de **0,0401 para 0,2024 g** e o do **eixo Z**, de **0,0462 para 0,3900 g**. O eixo Y apresentou variações menores e sem tendência crescente semelhante.
-- No eixo Z, a velocidade RMS passou de aproximadamente **0,57 para 10,14 mm/s**.
-- Foi observada uma componente espectral próxima de **59,6 Hz**. Ela **pode estar relacionada à rotação**, mas isso não foi confirmado, pois não houve medição direta com tacômetro.
-- A deformação média P2P das três baterias passou de **23,5864 para 33,4847 µε**. Com módulo de elasticidade de referência **E = 110 GPa**, a tensão dinâmica P2P **estimada** variou de **2,5945 a 3,6833 MPa**. O cálculo com **E = 205 GPa** é apenas comparativo, não uma medição da tensão no suporte de aço.
-- Os máximos coeficientes de variação foram **3,83% no RMS do eixo Z** e **3,28% na deformação P2P**. O maior valor de **R² foi 0,9920**, refletindo forte associação linear no conjunto avaliado, não precisão de diagnóstico.
+A vibração aumentou principalmente nos eixos X e Z, que representam as direções radiais do motor.
 
-**Limitações:** a rotação não foi medida diretamente; a estrutura e os apoios podem afetar a resposta; e outras falhas mecânicas não foram avaliadas. O protocolo representa uma base experimental para estudos futuros.
+No eixo Z, a velocidade RMS aumentou de aproximadamente **0,57 para 10,14 mm/s**.
 
-## Notebook e documentação
+Também identificamos uma frequência próxima de **59,6 Hz**, que pode estar relacionada à rotação do motor. Entretanto, essa relação não foi confirmada, pois a rotação não foi medida diretamente.
 
-| Arquivo | Conteúdo |
-|---|---|
-| [Notebook Python](notebooks/Codigos_TCC_final_Explicado_Simples.ipynb) | Código original preservado, com explicações e seções correspondentes ao TCC |
-| [Rastreabilidade](docs/RASTREABILIDADE.md) | Relação entre as tabelas, figuras, seções do TCC e cálculos |
-| [Figuras](resultados/figuras/) | Figuras 5 a 9, exportadas a partir das análises |
-| [Tabelas](resultados/tabelas/) | Tabelas 1 a 5 e resultados complementares em CSV |
-| [Bibliotecas](requirements.txt) | Dependências do ambiente Python |
-| [Orientações sobre dados](dados/README.md) | Organização dos TDMS para execução local |
+A deformação média pico a pico aumentou de aproximadamente **23,59 para 33,48 µε**. A tensão mecânica estimada passou de **2,59 para 3,68 MPa**.
 
-### Figuras principais
+As três baterias apresentaram resultados semelhantes, indicando boa repetibilidade nas condições estudadas.
 
-| Figura | Visualizar |
-|---|---|
-| 5 — RMS por eixo | [Abrir](resultados/figuras/Figura_5_RMS_Bateria_2.png) |
-| 6 — FFT da Bateria 2 | [Abrir](resultados/figuras/Figura_6_FFT_Bateria_2_18_paineis.png) |
-| 7 — Deformação na carcaça | [Abrir](resultados/figuras/Figura_7_Deformacao_Poisson026.png) |
-| 8 — Correlação vibração/deformação | [Abrir](resultados/figuras/Figura_8_Correlacao_multiaxial.png) |
-| 9 — Regressão vibração/tensão estimada | [Abrir](resultados/figuras/Figura_9_Regressao_Poisson026_E110.png) |
+O trabalho mostrou que os dois sensores conseguem acompanhar alterações no comportamento do motor, mas novos estudos são necessários para identificar diferentes tipos de falha.
 
-## Como executar o notebook
+## Materiais complementares
 
-1. Instale Python e Jupyter e execute `python -m pip install -r requirements.txt` na pasta do projeto.
-2. Disponibilize, em seu computador, as três pastas `medição 1`, `medição 2` e `medição 3`, contendo seis arquivos TDMS por pasta, conforme [orientações sobre dados](dados/README.md).
-3. O notebook contém um caminho local de referência. Configure `CAMINHO_BASE` para a sua pasta **ou** defina a variável de ambiente `TCC_DADOS` antes de iniciar o Jupyter.
-4. Abra [o notebook](notebooks/Codigos_TCC_final_Explicado_Simples.ipynb) e execute as células em sequência.
+Este repositório contém fotografias, documentos e códigos utilizados durante o desenvolvimento do TCC.
 
-Os arquivos `.tdms` brutos não estão neste repositório. **Sem os dados de aquisição, o código pode ser consultado, mas não é possível reproduzir integralmente os cálculos.** O notebook não altera os arquivos TDMS originais.
+Os arquivos estão organizados nas seguintes pastas:
+
+- [Notebooks](./notebooks/) — códigos Python utilizados para analisar os dados e gerar os resultados.
+- [Disco impresso em 3D](./disco-impresso-3d/) — fotografias e desenho da peça utilizada nos ensaios.
+- [Instrumentação e aquisição](./instrumentacao-e-aquisicao/) — sistema National Instruments, módulos e registros de aquisição.
+- [Massas e pesagem](./massas-e-pesagem/) — fotografias das massas utilizadas.
+- [Preparação e proteção](./preparacao-e-protecao/) — materiais utilizados na preparação e proteção dos sensores.
+- [Sensores e calibração](./sensores-e-calibracao/) — fotografias do acelerômetro, da roseta e documentos de calibração.
+
+As principais figuras, tabelas e análises dos resultados estão apresentadas no TCC. Este GitHub reúne materiais adicionais para complementar essas informações.
+
+## Códigos Python
+
+O notebook reúne os códigos utilizados para processar os sinais registrados durante os ensaios.
+
+**[Acessar o notebook Jupyter](./notebooks/Codigos_TCC_final_Explicado_Simples.ipynb)**
+
+O arquivo contém explicações sobre os cálculos realizados e indica quais partes do código foram utilizadas para gerar as tabelas e figuras do trabalho.
+
+Para executar os códigos em outro computador, é necessário instalar as bibliotecas Python utilizadas, disponibilizar os arquivos TDMS originais e configurar o caminho da pasta de dados no notebook.
+
+**Observação:** os arquivos TDMS originais não foram publicados neste repositório. Sem eles, é possível consultar os códigos, mas não reproduzir completamente os cálculos.
 
 ## Autores
 
-- **Murilo Agostinho de Souza**
-- **Newton Gabriel Ferreira**
+**Murilo Agostinho de Souza**
 
-**Orientador:** Prof. Dr. Daniel Augusto Pagi Ferreira  
-**Instituição:** Centro Universitário da Fundação Hermínio Ometto (FHO)  
+**Newton Gabriel Ferreira**
+
+**Orientador:** Prof. Dr. Daniel Augusto Pagi Ferreira
+
+**Instituição:** Centro Universitário da Fundação Hermínio Ometto (FHO)
+
 **Ano:** 2026
 
 ---
 
-*Repositório acadêmico. Os gráficos e as tabelas se referem às condições experimentais descritas, não a uma validação industrial ou diagnóstico certificado.*
+Este repositório possui finalidade acadêmica e reúne materiais complementares utilizados no desenvolvimento do TCC.
